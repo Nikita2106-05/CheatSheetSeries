@@ -48,6 +48,59 @@ A key concern when using passwords for authentication is password strength. A "s
     - Other top password lists are available but there is no guarantee as to how updated they are:
         - [Various password lists](https://github.com/danielmiessler/SecLists/tree/master/Passwords) hosted by SecLists from Daniel Miessler.
         - Static copy of the top 100,000 passwords from "Have I Been Pwned" hosted by NCSC in [text](https://www.ncsc.gov.uk/static-assets/documents/PwnedPasswordsTop100k.txt) and [JSON](https://www.ncsc.gov.uk/static-assets/documents/PwnedPasswordsTop100k.json) format.
+        - Protect Against Username Enumeration via Registration and Login
+
+Applications often unintentionally expose whether a username or email address exists in the system. This allows attackers to perform user enumeration, which is commonly used before credential stuffing or phishing attacks.
+
+- Risk
+
+If an application responds differently when a valid username/email is supplied versus when it is not, an attacker can:
+
+Build a list of valid users
+
+Launch targeted brute-force or phishing attacks
+
+Identify high-value accounts (e.g., admin, finance, executives)
+
+Secure Implementation Guidelines
+
+Use generic responses for login, registration, and password reset flows
+
+Ensure response time is consistent regardless of whether the account exists
+
+- Avoid revealing account state such as:
+
+"User does not exist"
+
+"Email already registered"
+
+"Account locked"
+
+-- Example
+
+- Insecure Registration Response
+
+"This email address is already registered."
+
+- Secure Registration Response
+
+"If this email address is eligible, you will receive further instructions."
+
+- Insecure Password Reset Response
+
+"No account found with that email."
+
+- Secure Password Reset Response
+
+"If an account exists for that email, a reset link will be sent."
+
+- Additional Defenses
+
+Implement rate limiting on authentication-related endpoints
+
+Log repeated attempts for security monitoring
+
+Combine with CAPTCHA or step-up verification after multiple failures
 
 #### For more detailed information check
 
@@ -300,6 +353,9 @@ Enable logging and monitoring of authentication functions to detect attacks/fail
 - Ensure that all failures are logged and reviewed
 - Ensure that all password failures are logged and reviewed
 - Ensure that all account lockouts are logged and reviewed
+- Monitor for abnormal authentication patterns such as impossible travel (logins from distant geographic locations within unrealistic timeframes).
+- Alert on repeated failed login attempts across multiple accounts from a single IP (possible password spraying).
+
 
 ## Use of authentication protocols that require no password
 
